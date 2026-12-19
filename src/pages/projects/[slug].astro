@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import Status from '../../components/Status.astro';
+import { projects } from '../../data/projects.js';
+import { loadProject } from '../../lib/github.js';
+import 'highlight.js/styles/github-dark.css';
+
+export async function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const p = await loadProject(Astro.props.p);
+const date = p.updated ? new Date(p.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+---
+<Base title={`${p.title} · Sidharth Nemani`} description={p.description || p.title} mermaid={p.hasMermaid}>
+  <article class="wrap project">
+    <a class="back mono" href="/#work">← All projects</a>
+    <header class="p-head">
+      <div class="p-tags"><span class="mono muted">{p.tag}</span><Status p={p} /></div>
+      <h1>{p.title}</h1>
+      {p.description && <p class="lede">{p.description}</p>}
+      <div class="actions">
+        {p.live && <a class="btn btn-primary" href={p.live} target="_blank" rel="noopener noreferrer">Try it live ↗</a>}
+        {p.play && <a class="btn btn-primary" href={p.play}>Play in browser ↗</a>}
+        <a class="btn" href={p.repoUrl} target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a>
+      </div>
+      {p.note && <p class="note mono">{p.note}</p>}
+      <dl class="facts mono">
+        {p.language && <div><dt>Language</dt><dd>{p.language}</dd></div>}
+        {date && <div><dt>Last push</dt><dd>{date}</dd></div>}
+        <div><dt>Repo</dt><dd>{p.repo}</dd></div>
+      </dl>
+    </header>
+
+    <section class="readme" aria-label="README">
+      <p class="readme-label mono">README.md</p>
+      {p.readmeHtml
+        ? <div class="md" set:html={p.readmeHtml} />
+        : <p class="muted">This repo has no README yet. Add a README.md on GitHub and this page fills in on the next hourly build.</p>}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .project { padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .back { color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  .p-head { padding: clamp(1.8rem, 4vw, 3rem) 0 2.2rem; border-bottom: 1px solid var(--line); }
+  .p-tags { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.2rem); line-height: 1; letter-spacing: -0.03em; margin: 1rem 0 0; }
+  .lede { color: var(--muted); font-size: var(--text-lg); max-width: 62ch; margin: 1.1rem 0 1.6rem; line-height: 1.5; }
+  .actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+  .note { color: var(--faint); margin: 1rem 0 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2.2rem; margin: 1.8rem 0 0; }
+  .facts dt { color: var(--faint); margin-bottom: .2rem; }
+  .facts dd { margin: 0; color: var(--text); }
+
+  .readme { max-width: 780px; padding-top: 2.4rem; }
+  .readme-label { color: var(--faint); margin: 0 0 1.2rem; }
+</style>
+
+<style is:global>
+  .md { color: #d6d5cf; overflow-wrap: anywhere; }
+  .md > *:first-child { margin-top: 0; }
+  .md h1, .md h2, .md h3, .md h4 { font-family: var(--font-display); color: var(--text); letter-spacing: -0.015em; line-height: 1.2; margin: 2.4rem 0 .8rem; }
+  .md h1 { font-size: var(--text-xl); }
+  .md h2 { font-size: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  .md h3 { font-size: var(--text-lg); }
+  .md h4 { font-size: var(--text-base); }
+  .md p, .md ul, .md ol { margin: 0 0 1.1rem; }
+  .md li { margin: .3rem 0; }
+  .md a { color: var(--accent); text-underline-offset: 3px; }
+  .md strong { color: var(--text); }
+  .md hr { border: 0; border-top: 1px solid var(--line); margin: 2.4rem 0; }
+  .md blockquote { margin: 1.4rem 0; padding: .8rem 1.2rem; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; color: var(--muted); }
+  .md blockquote p:last-child { margin: 0; }
+  .md code { font-family: var(--font-mono); font-size: .86em; background: var(--surface-2); border: 1px solid var(--line); padding: .1em .38em; border-radius: 6px; }
+  .md pre { background: #0f1211 !important; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; overflow-x: auto; margin: 0 0 1.4rem; }
+  .md pre code { background: none; border: 0; padding: 0; font-size: .82rem; line-height: 1.65; }
+  .md pre code.hljs { background: none; padding: 0; }
+  .md pre.mermaid { background: var(--surface) !important; text-align: center; color: transparent; }
+  .md pre.mermaid[data-processed] { color: inherit; }
+  .md img { border-radius: 10px; border: 1px solid var(--line); }
+  .md table { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: var(--text-sm); display: block; overflow-x: auto; }
+  .md th, .md td { text-align: left; padding: .55rem .8rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .md th { color: var(--text); font-weight: 600; background: var(--surface); }
+</style>

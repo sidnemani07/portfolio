@@ -1,0 +1,21 @@
+{
+  "name": "sidnemani-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "highlight.js": "^11.13.0",
+    "marked": "^15.0.12",
+    "marked-highlight": "^2.2.4"
+  }
+}

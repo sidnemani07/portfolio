@@ -1,0 +1,39 @@
+---
+import Status from './Status.astro';
+const { p, size = 'lg' } = Astro.props;
+const date = p.updated ? new Date(p.updated).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+---
+<article class={`card card-${size}`}>
+  <a class="cover" href={`/projects/${p.slug}/`} aria-label={`Read about ${p.title}`}></a>
+  <div class="top">
+    <span class="mono tag">{p.tag}</span>
+    <Status p={p} />
+  </div>
+  <h3>{p.title}</h3>
+  <p class="desc">{p.description}</p>
+  <div class="meta mono">
+    {p.language && <span>{p.language}</span>}
+    {date && <span>Updated {date}</span>}
+    <span class="arrow" aria-hidden="true">→</span>
+  </div>
+</article>
+<style>
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: .7rem;
+    padding: clamp(1.2rem, 2.4vw, 1.8rem);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    transition: border-color .25s, transform .3s var(--ease), background .25s;
+  }
+  .card:hover { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); transform: translateY(-3px); background: var(--surface-2); }
+  .cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .tag { color: var(--muted); }
+  h3 { margin: .3rem 0 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  .card-lg h3 { font-size: var(--text-xl); }
+  .card-sm h3 { font-size: var(--text-lg); }
+  .desc { margin: 0; color: var(--muted); font-size: var(--text-sm); flex: 1; }
+  .card-lg .desc { max-width: 52ch; }
+  .meta { display: flex; gap: 1rem; color: var(--faint); align-items: center; margin-top: .4rem; }
+  .arrow { margin-left: auto; color: var(--accent); font-size: 1rem; transition: transform .25s var(--ease); }
+  .card:hover .arrow { transform: translateX(4px); }
+</style>

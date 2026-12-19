@@ -1,0 +1,8 @@
+---
+// One status pill per project, derived from projects.js.
+const { p } = Astro.props;
+---
+{p.live ? <span class="pill live"><span class="dot"></span>Live demo</span>
+ : p.play ? <span class="pill play"><span class="dot"></span>Play in browser</span>
+ : p.note ? <span class="pill"><span class="dot"></span>Write-up</span>
+ : <span class="pill"><span class="dot"></span>Source</span>}

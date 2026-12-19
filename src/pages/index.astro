@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { loadAll } from '../lib/github.js';
+
+const all = await loadAll();
+const featured = all.filter((p) => p.group === 'featured');
+const more = all.filter((p) => p.group === 'more');
+const state = (p) => (p.live ? 'live' : p.play ? 'play' : p.note ? 'write-up' : 'source');
+---
+<Base
+  title="Sidharth Nemani · Cyber Security Engineering"
+  description="Portfolio of Sidharth Nemani, Cyber Security Engineering student at George Mason University: security tools, ML intrusion detection, and CUDA kernels."
+>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="mono eyebrow">Cyber Security Engineering · George Mason University · Class of 2029</p>
+      <h1>Sidharth<br />Nemani</h1>
+      <p class="lede">I build security tools, machine-learning detectors and GPU kernels. Open any project to read how it works, and try it where there's a live version.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn" href="https://github.com/sidnemani07" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <div class="board" aria-label="Project status">
+      <div class="board-bar mono"><span></span><span></span><span></span><em>~/portfolio</em></div>
+      <div class="term mono">
+        <div><span class="prompt">$</span> portfolio status</div>
+        {all.map((p) => (
+          <a href={`/projects/${p.slug}/`} class={`row ${state(p)}`}><span class="name">{p.repo}</span><span class="st">● {state(p)}</span></a>
+        ))}
+        <div><span class="prompt">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap section">
+    <div class="section-head">
+      <h2>Featured work</h2>
+      <p class="mono muted">{featured.length} projects</p>
+    </div>
+    <div class="grid-featured">
+      {featured.map((p) => <Card p={p} size="lg" />)}
+    </div>
+
+    <div class="section-head sub">
+      <h2>Tools &amp; games</h2>
+      <p class="mono muted">{more.length} projects</p>
+    </div>
+    <div class="grid-more">
+      {more.map((p) => <Card p={p} size="sm" />)}
+    </div>
+  </section>
+
+  <section id="about" class="wrap section about">
+    <h2>About</h2>
+    <div class="about-body">
+      <p>I'm a Cyber Security Engineering student at George Mason University, graduating in 2029. Most of what I learn turns into a project: log analyzers and recon tools to understand how attacks look, an intrusion-detection model trained on real network flows, and a summer spent writing CUDA kernels to see how a GPT model runs on the GPU.</p>
+      <p>Every project here comes straight from its GitHub repo. The README on GitHub is the page you read on this site, so the two never drift apart.</p>
+      <p><a class="btn" href="https://github.com/sidnemani07" target="_blank" rel="noopener noreferrer">github.com/sidnemani07</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; min-height: min(78vh, 760px); padding-block: clamp(3rem, 8vw, 6rem); }
+  .eyebrow { color: var(--accent); margin: 0 0 1.4rem; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-hero); line-height: .92; letter-spacing: -0.035em; margin: 0; }
+  .lede { color: var(--muted); max-width: 46ch; margin: 1.6rem 0 2rem; font-size: var(--text-lg); line-height: 1.5; }
+  .cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+  .board { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); }
+  .board-bar { display: flex; align-items: center; gap: 6px; padding: .7rem 1rem; border-bottom: 1px solid var(--line); color: var(--faint); }
+  .board-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .board-bar em { font-style: normal; margin-left: .6rem; }
+  .term { padding: 1.2rem 1.2rem 1.4rem; font-size: .8rem; line-height: 1.95; color: var(--muted); }
+  .prompt { color: var(--accent); }
+  .row { display: flex; width: 100%; justify-content: space-between; gap: 1rem; text-decoration: none; color: var(--text); }
+  .row:hover .name { color: var(--accent); }
+  .row .st { color: var(--faint); }
+  .row.live .st { color: var(--ok); }
+  .row.play .st { color: var(--accent); }
+  .cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--accent); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .section { padding-top: clamp(3rem, 7vw, 6rem); scroll-margin-top: 70px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: 1.6rem; }
+  .section-head.sub { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); letter-spacing: -0.02em; margin: 0; }
+  .section-head p { margin: 0; }
+  .grid-featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .grid-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+
+  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+  .about-body p { margin: 0 0 1.1rem; color: var(--muted); max-width: 62ch; }
+  .about-body p:first-child { color: var(--text); font-size: var(--text-lg); line-height: 1.55; }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .grid-featured { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>
