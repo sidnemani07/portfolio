@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Static site. Built by Node.js, served by GitHub Pages at sidnemani.com.
+// Static site built by Node.js. server.js serves it on Railway at sidnemani.com.
 export default defineConfig({
   site: 'https://sidnemani.com',
   output: 'static',
