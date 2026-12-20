@@ -7,7 +7,7 @@
 //   repo      -> GitHub repo name under OWNER
 //   group     -> "featured" (big cards) or "more" (small cards)
 //   tag       -> short label shown on the card
-//   live      -> URL of the running app (Railway). null hides the button.
+//   live      -> path of the running app, routed by server.js (e.g. '/hollow-watch/'). null hides the button.
 //   play      -> URL of a browser version of a game. null hides the button.
 //   note      -> one honest line shown when there is no live version
 
@@ -19,7 +19,7 @@ export const projects = [
     repo: 'hollow-watch',
     group: 'featured',
     tag: 'Hackathon · Patriot HackFest',
-    live: 'https://hollow-watch.sidnemani.com',
+    live: '/hollow-watch/',
     play: null,
     note: null,
   },
@@ -30,7 +30,7 @@ export const projects = [
     tag: 'Machine learning · Intrusion detection',
     title: 'AI Threat Detector',
     description: 'Random Forest model trained on CIC-IDS2017 that classifies a network flow as Normal or Attack, served by a FastAPI endpoint with a Streamlit dashboard.',
-    live: 'https://threat-detector.sidnemani.com',
+    live: '/ai-threat-detector/',
     play: null,
     note: null,
   },
@@ -39,7 +39,7 @@ export const projects = [
     repo: 'authentication-log-analyzer',
     group: 'featured',
     tag: 'Security tooling · Detection',
-    live: 'https://log-analyzer.sidnemani.com',
+    live: '/authentication-log-analyzer/',
     play: null,
     note: null,
   },
